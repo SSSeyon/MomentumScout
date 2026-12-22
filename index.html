@@ -208,7 +208,7 @@
       </svg>
     </div>
     <span class="logo-text">MOMENTUM<span>SCOUT</span></span>
-    <span class="logo-version">v1.5.0</span>
+    <span class="logo-version">v1.5.1</span>
   </div>
   <div class="header-right">
     <button class="nav-btn active" id="navScout"    onclick="showView('scout')">Scout</button>
@@ -279,7 +279,7 @@
   <!-- SETTINGS VIEW -->
   <div id="settingsPanel" style="display:none;">
     <div class="section-header" style="margin-bottom:24px;">
-      <span class="section-title">Settings</span><span class="section-badge">v1.5.0</span>
+      <span class="section-title">Settings</span><span class="section-badge">v1.5.1</span>
     </div>
 
     <div class="settings-section">
@@ -362,7 +362,7 @@
       <div class="settings-section-title">About</div>
       <div class="settings-row">
         <div>
-          <div class="settings-label">Momentum Scout <span style="color:var(--muted);font-size:11px;">v1.5.0</span></div>
+          <div class="settings-label">Momentum Scout <span style="color:var(--muted);font-size:11px;">v1.5.1</span></div>
           <div class="settings-desc">US markets use live end-of-day data from Polygon.io (free tier: ~2 years of history, 5 calls/min). NGX and older dates fall back to Gemini 2.5 Flash training data (free tier: 1,500 calls/day).<br/>S&amp;P 500 membership is loaded from a public constituent list and cached for 7 days.</div>
         </div>
       </div>
@@ -373,7 +373,7 @@
 <div class="toast" id="toast"><span id="toastIcon">✓</span><span id="toastMsg"></span></div>
 
 <script>
-const APP_VERSION  = 'v1.5.0';
+const APP_VERSION  = 'v1.5.1';
 const GEMINI_MODEL = 'gemini-2.5-flash';
 const GEMINI_URL   = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const DAILY_LIMIT  = 1500;
@@ -1074,8 +1074,8 @@ function renderUsage() {
 async function hardRefresh() {
   showToast('Clearing cache…');
   try {
-    if ('serviceWorker' in navigator) { const r=await navigator.serviceWorker.getRegistrations(); await Promise.all(r.map(x=>x.unregister())); }
-    await Promise.all((await caches.keys()).map(k=>caches.delete(k)));
+    if ('serviceWorker' in navigator) { const r=await navigator.serviceWorker.getRegistrations(); await Promise.all(r.filter(x=>x.scope.startsWith(new URL('./',location.href).href)).map(x=>x.unregister())); }
+    await Promise.all((await caches.keys()).filter(k=>k.startsWith('momentum-scout-')).map(k=>caches.delete(k)));
   } catch {}
   setTimeout(()=>window.location.reload(true),600);
 }

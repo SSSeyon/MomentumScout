@@ -1,4 +1,4 @@
-const CACHE_NAME = 'momentum-scout-v2';
+const CACHE_NAME = 'momentum-scout-v3';
 const STATIC_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
@@ -9,10 +9,11 @@ self.addEventListener('install', event => {
   );
 });
 
+// Other apps share this address (ssseyon.github.io) and its storage: only ever clear our own.
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('momentum-scout-') && k !== CACHE_NAME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
